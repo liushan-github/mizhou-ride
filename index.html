@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f0e5" />
+    <meta
+      name="description"
+      content="随苏轼出密州城，穿过金草平冈，在月下重读《江城子·密州出猎》。"
+    />
+    <link rel="preload" as="image" href="./art/ink-canter.png" />
+    <title>江城子 · 密州出猎</title>
+    <link rel="icon" type="image/svg+xml" href="./seal.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/00-cover.webp"
+      media="(min-width:901px), (orientation:landscape)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/00-mobile.webp"
+      media="(max-width:900px) and (orientation:portrait)"
+    />
+    <script type="module" crossorigin src="./assets/index-DLZqk7f2.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/horse-motion-DH069jRV.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DWPwNSul.css">
+  </head>
+  <body>
+    <main id="app" data-screen="cover">
+      <section id="cover" aria-label="江城子·密州出猎，苏轼">
+        <div class="cover-frame">
+          <picture
+            ><source
+              media="(max-width:900px) and (orientation:portrait)"
+              srcset="art/00-mobile.webp" />
+            <img
+              src="./art/00-cover.webp"
+              alt="晨雾中的密州城外，苏轼披石青披风，携苍鹰与黄犬，骑队沿平冈而来。"
+              fetchpriority="high"
+          /></picture>
+          <div class="phone-title">
+            <h1>江城子</h1>
+            <p>密州出猎</p>
+            <small>苏轼</small>
+          </div>
+          <button id="enter"><span>入画</span></button
+          ><button class="cover-sound" aria-label="开启声音">
+            <span></span>
+          </button>
+        </div>
+      </section>
+      <section id="journey" aria-label="随骑游览" hidden>
+        <div id="viewport" aria-label="拖动看向两侧">
+          <canvas id="ink" aria-hidden="true"></canvas>
+        </div>
+        <div id="focus-mark" aria-hidden="true" hidden></div>
+        <div class="veil"></div>
+        <div class="veil veil-night"></div>
+        <div id="loading" role="status" aria-live="polite" hidden>
+          <div class="departure" aria-hidden="true">
+            <svg class="pass" viewBox="0 0 620 212" fill="none">
+              <defs>
+                <linearGradient id="mist" x2="0" y2="1">
+                  <stop stop-color="#55665f" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#86968a" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="vermilion" x2="0" y2="1">
+                  <stop stop-color="#bb4828"/><stop offset="1" stop-color="#d97548" stop-opacity=".06"/>
+                </linearGradient>
+                <path id="hills" d="M-12 164l26-9 17-13 25 2 33-17 9-3 20-15 15 3 5-2 16 10 41-24 12 1 21-11 37 14 11-1 19 8 41-19 17 2 8-8 16-4 23-19 9 1 11-6 12 6 10-2 22 13 32 24 19-3 41 17 32 4 23 16 16-3 27 17 47 8v44H-12Z"/>
+                <g id="swallow" stroke="#473e30" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M-7-3q6 1 7 4 2-4 8-5"/>
+                </g>
+              </defs>
+              <circle class="red-sun" cx="393" cy="66" r="35" fill="url(#vermilion)"/>
+              <g class="far-pass" fill="url(#mist)">
+                <use href="#hills" opacity=".51" transform="translate(548 22) scale(-.96 .94)"/>
+                <use href="#hills" opacity=".52" transform="translate(10 15)"/>
+                <use href="#hills" opacity=".55" transform="translate(-188 80) scale(1 .64)"/>
+              </g>
+              <g class="flock"><use href="#swallow" x="233" y="49"/>
+                <use href="#swallow" transform="translate(215 42) scale(.68) rotate(22)"/>
+                <use href="#swallow" transform="translate(204 55) scale(.6) rotate(-18)"/>
+              </g>
+              <path d="M12 186q130 -3 280 -2l301 3-147 3-323-2 108-1Z" fill="#534631" opacity=".39"/>
+              <path d="M58 192l246-3-73 2 202 1-97 2-233-1Z" fill="#3e3125" opacity=".18"/>
+            </svg>
+            <div class="courser"><div></div></div>
+            <div class="trail"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="loading-caption"><span class="load-mark" aria-hidden="true">密</span>
+          <p id="load-message">正在备马</p>
+            <span id="load-percent" aria-hidden="true">0%</span>
+          </div>
+          <progress
+            id="load-progress"
+            aria-label="三维模型载入进度"
+            max="17"
+            value="0"
+          ></progress>
+          <div id="load-actions" hidden>
+            <button id="retry">重新载入</button
+            ><button id="read">读全词</button>
+          </div>
+        </div>
+        <header class="top">
+          <div class="brand">江城子<em>密州出猎</em></div>
+          <div class="tools">
+            <label class="reading-select"><span>朗诵</span><select id="voice" aria-label="朗诵声音"><option value="male">男声</option><option value="female">女声</option><option value="silent">静音</option></select></label><i></i><button id="sound" aria-label="开启环境音"></button><i></i
+            ><button id="view" aria-label="切换到随骑视角">随骑视角</button
+            ><i></i>
+            <div class="picture">
+              <button id="picture-toggle" aria-expanded="false" aria-controls="picture-settings" aria-label="画质与镜头">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="4"/></svg>
+                <span id="quality-name">高清</span>
+              </button>
+              <section id="picture-settings" hidden aria-label="画质与镜头">
+                <div class="settings-title"><b>画质</b><span id="resolution"></span></div>
+                <div class="levels" role="group" aria-label="选择画质">
+                  <button data-quality="native">原生</button>
+                  <button data-quality="fine" aria-pressed="true">高清</button>
+                  <button data-quality="ultra">超清</button>
+                </div>
+                <div class="lens-row"><label for="magnify">推近</label><input id="magnify" type="range" min="100" max="245" value="100" step="1"><output id="mag-value">1.0×</output></div>
+                <button id="sharpness" aria-pressed="false"><span>全景清晰</span><i></i></button>
+                <button id="meter" aria-pressed="false"><span>显示实时帧率</span><i></i></button>
+                <div class="howto">
+                  <p class="mouse-guide">拖动环顾　滚轮推近　单击对焦<br>双击放大或还原　H 隐藏界面</p>
+                  <p class="touch-guide">拖动环顾　轻触对焦</p>
+                  <button id="reset-lens">还原镜头</button>
+                </div>
+              </section>
+            </div>
+            <i></i><button id="menu" aria-haspopup="dialog"></button>
+          </div>
+        </header>
+        <span id="fps" hidden></span>
+        <button id="cinema" aria-pressed="false" aria-label="隐藏界面" title="隐藏界面 (H)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <section class="copy" aria-live="polite">
+          <div class="verse-meta"><div class="scene-name"></div><button id="note-toggle" aria-controls="verse-note" aria-expanded="false">词注</button></div>
+          <div class="verse"></div>
+          <p id="verse-note" hidden></p>
+        </section>
+        <div class="player">
+          <button id="toggle" class="round" aria-label="暂停"></button
+          ><span id="elapsed" class="clock">0:00</span>
+          <div class="track">
+            <div id="seek-preview" hidden aria-hidden="true"><time></time><b></b></div>
+            <div class="rail"><div class="fill"></div></div>
+            <div class="marks"></div>
+            <input
+              id="scrub"
+              type="range"
+              min="0"
+              max="105"
+              step="0.05"
+              value="0"
+              aria-label="游览进度"
+            />
+          </div>
+          <span class="clock" id="duration">1:45</span><span id="count"></span>
+        </div>
+        <div class="hint" role="status"></div>
+      </section>
+      <section id="scroll" hidden aria-label="全词">
+        <div class="scrollbox">
+          <span class="smalltitle">全词</span>
+          <h1>江城子 · 密州出猎</h1>
+          <div class="author">苏轼</div>
+          <div class="stanza">
+            老夫聊发少年狂，<br />左牵黄，右擎苍，<br />锦帽貂裘，千骑卷平冈。<br />为报倾城随太守，<br />亲射虎，看孙郎。
+          </div>
+          <div class="stanza">
+            酒酣胸胆尚开张。<br />鬓微霜，又何妨！<br />持节云中，何日遣冯唐？<br />会挽雕弓如满月，<br />西北望，射天狼。
+          </div>
+          <button id="replay" class="stamp">重游</button>
+        </div>
+      </section>
+      <dialog id="chapters">
+        <header>
+          <h2>选幕</h2>
+          <button id="close" aria-label="关闭选幕"></button>
+        </header>
+        <p class="status"></p>
+        <div id="chapter-list"></div>
+        <button id="resume" class="stamp">继续随行</button>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苏轼 · 人物细览 ｜ 密州出猎</title>
+  <link rel="icon" href="./seal.svg">
+  <style>
+  :root{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;color:#efe6d1;background:#151918}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 48% 41%,#666457 0%,#393d35 40%,#1b211f 76%,#101513 100%)}
+  #figure{display:block;position:fixed;inset:0;height:100%;width:100%;touch-action:none;cursor:grab}
+  #figure:active{cursor:grabbing}
+  header,footer{position:fixed;left:0;right:0;display:flex;justify-content:space-between;align-items:center;z-index:1;pointer-events:none;padding:28px 4.5%}
+  header{top:0;align-items:flex-start;background:linear-gradient(180deg,#1116148c,transparent)}
+  footer{bottom:0;background:linear-gradient(0deg,#0e1312b0,transparent)}
+  header div{display:flex;gap:18px;align-items:center}
+  h1{font-size:clamp(28px,3.4vw,48px);font-weight:500;letter-spacing:.18em;margin:0;line-height:1.1}
+  small{font:14px/1.65 "Songti SC","STSong",serif;letter-spacing:.2em;color:#d8c7a4}
+  a,button{color:inherit;cursor:pointer;background:none;border:0;pointer-events:auto;text-decoration:none;font:inherit;letter-spacing:.12em;padding:10px 12px;transition:color .2s}
+  a{font-size:14px;border-bottom:1px solid #c3ae8588}
+  button:hover,a:hover{color:#ffcd85}
+  button:focus-visible,a:focus-visible{outline:2px solid #edba71}
+  button[aria-pressed=true]{border-bottom:2px solid #d77a4f;color:#ffdfae}
+  nav{display:flex;gap:10px}
+  #state{position:fixed;top:49%;left:50%;transform:translate(-50%,-50%);letter-spacing:.2em;font-size:16px}
+  #tools{font-size:14px}
+  #reset{font-size:22px}
+  @media(max-width:980px){footer small{display:none}}
+  @media(max-width:720px){header,footer{padding:18px 4%}header div{gap:8px}header small{font-size:11px}footer{flex-direction:column;gap:8px}nav{gap:3px}a,button{padding:7px 8px}#tools{font-size:13px}footer small{display:none}}
+  </style>
+  <script type="module" crossorigin src="./assets/portrait-DD_ov-7i.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/horse-motion-DH069jRV.js">
+  <link rel="modulepreload" crossorigin href="./assets/falcon-glove-B_gVEaAg.js">
+</head>
+<body>
+<canvas id="figure" aria-label="苏轼三维模型，拖动旋转，滚轮或双指缩放"></canvas>
+<header><div><h1>苏轼</h1><small>江城子<br>密州出猎</small></div><a id="play" href="./?at=60.29&model=12">入画观词 ↗</a></header>
+<main id="state" role="status">正在载入人物…</main>
+<footer>
+<nav aria-label="局部"><button data-part="face" aria-pressed="true">面容</button><button data-part="hand" aria-pressed="false">执盏</button><button data-part="glove" aria-pressed="false">鹰手</button><button data-part="source" aria-pressed="false">原雕</button></nav>
+<small>拖动旋转　滚轮缩放</small>
+<nav id="tools" aria-label="观察角度"><button data-angle="0">正面</button><button data-angle="38">斜面</button><button data-angle="87">侧面</button><button id="reset" aria-label="复位" title="复位">↺</button></nav>
+</footer>
+</body>
+</html>
